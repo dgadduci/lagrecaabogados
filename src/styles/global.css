@@ -413,8 +413,22 @@ address {
   line-height: 1.5;
 }
 
-.home-hero__logo {
-  display: none;
+.home-hero__image {
+  width: min(100%, 22rem);
+  aspect-ratio: 4 / 5;
+  justify-self: center;
+  overflow: hidden;
+  border: 0.45rem solid rgb(255 255 255 / 72%);
+  border-radius: 0.45rem;
+  background: var(--color-cream);
+  box-shadow: 0 1.25rem 3rem rgb(37 37 37 / 16%);
+}
+
+.home-hero__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 56%;
 }
 
 .home-hero__rule {
@@ -1085,16 +1099,9 @@ address {
     padding-block: 6rem 7rem;
   }
 
-  .home-hero__logo {
-    display: flex;
+  .home-hero__image {
     width: min(100%, 23rem);
-    aspect-ratio: 1;
     justify-self: end;
-  }
-
-  .brand-logo--hero {
-    width: 100%;
-    height: 100%;
   }
 
   .split-section {

@@ -1,6 +1,7 @@
 ---
 import { getEntry, render } from 'astro:content';
-import BrandLogo from '../components/BrandLogo.astro';
+import { Image } from 'astro:assets';
+import officeFacade from '../assets/branding/frente-estudio.png';
 import ServiceCard from '../components/ServiceCard.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
@@ -31,8 +32,17 @@ const { Content: HomeServicesCopy } = await render(homeServicesCopy);
           <a class="button button--outline" href="/estudio/">Conocer el estudio</a>
         </div>
       </div>
-      <div class="home-hero__logo" aria-hidden="true">
-        <BrandLogo variant="hero" alt="" loading="eager" />
+      <div class="home-hero__image">
+        <Image
+          src={officeFacade}
+          alt="Frente vidriado del estudio jurídico La Greca al atardecer"
+          width={1122}
+          height={1402}
+          format="webp"
+          quality={85}
+          loading="eager"
+          decoding="async"
+        />
       </div>
     </div>
     <div class="home-hero__rule" aria-hidden="true"></div>
