@@ -62,4 +62,4 @@ Comandos habituales de OpenSpec dependen de la versión instalada. Consultar `op
 
 ## Contacto y datos institucionales
 
-Dirección informada: Chilavert 6714, Piso 1 - Local 27, Villa Lugano, Ciudad Autónoma de Buenos Aires, Argentina. Instagram: [@lagrecaabogados](https://www.instagram.com/lagrecaabogados/). WhatsApp confirmado: `5491156977905`. Correo institucional confirmado: `contacto@lagrecaabogados.com.ar`. Dominios confirmados: `lagrecaabogados.com.ar` y `lagrecaabogados.com`. Host canónico: `www.lagrecaabogados.com.ar`; los demás hosts redirigen allí. El teléfono para llamadas sigue sin confirmarse.
+Dirección informada: Chilavert 6714, Piso 1 - Local 27, Villa Lugano, Ciudad Autónoma de Buenos Aires, Argentina. Instagram: [@lagrecaabogados](https://www.instagram.com/lagrecaabogados/). WhatsApp confirmado: `5491144482735`. Correo institucional confirmado: `contacto@lagrecaabogados.com.ar`. Dominios confirmados: `lagrecaabogados.com.ar` y `lagrecaabogados.com`. Host canónico: `www.lagrecaabogados.com.ar`; los demás hosts redirigen allí. El teléfono para llamadas sigue sin confirmarse.
