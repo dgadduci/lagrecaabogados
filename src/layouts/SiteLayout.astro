@@ -18,6 +18,14 @@ const siteUrl = Astro.site && !import.meta.env.DEV ? Astro.site : undefined;
 const canonical = siteUrl ? new URL(Astro.url.pathname, siteUrl).href : undefined;
 const shouldNoIndex = noIndex || !canonical;
 const socialImage = image && siteUrl ? new URL(image, siteUrl).href : undefined;
+const configuredGaId = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID?.trim();
+const gaMeasurementId =
+  import.meta.env.PROD &&
+  siteUrl?.origin === 'https://www.lagrecaabogados.com.ar' &&
+  configuredGaId &&
+  /^G-[A-Z0-9]+$/.test(configuredGaId)
+    ? configuredGaId
+    : undefined;
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -60,6 +68,24 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     {canonical && <link rel="sitemap" href="/sitemap-index.xml" />}
     <title>{fullTitle}</title>
     <script type="application/ld+json" set:html={structuredDataJson} />
+    {gaMeasurementId && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}></script>
+        <script is:inline define:vars={{ gaMeasurementId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){window.dataLayer.push(arguments);}
+          gtag('js', new Date());
+          const currentUrl = new URL(window.location.href);
+          const referrerOrigin = document.referrer ? new URL(document.referrer).origin : '';
+          gtag('config', gaMeasurementId, {
+            page_location: `${currentUrl.origin}${currentUrl.pathname}`,
+            page_referrer: referrerOrigin,
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false,
+          });
+        </script>
+      </>
+    )}
   </head>
   <body>
     <SiteHeader />
